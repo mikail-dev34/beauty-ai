@@ -110,64 +110,7 @@ const deleteAppointment = (index: number) => {
 ))}
 
 
-            <div className="flex justify-between items-center bg-gray-100 rounded-xl p-5">
-
-              <div>
-                <p className="font-bold">
-                  09:00 - Elif
-                </p>
-
-                <p className="text-gray-500">
-                  Saç Kesimi
-                </p>
-              </div>
-
-              <span className="text-green-600 font-semibold">
-                Tamamlandı
-              </span>
-
-            </div>
-
-
-
-            <div className="flex justify-between items-center bg-gray-100 rounded-xl p-5">
-
-              <div>
-                <p className="font-bold">
-                  10:30 - Zeynep
-                </p>
-
-                <p className="text-gray-500">
-                  Manikür
-                </p>
-              </div>
-
-              <span className="text-yellow-600 font-semibold">
-                Bekliyor
-              </span>
-
-            </div>
-
-
-
-            <div className="flex justify-between items-center bg-gray-100 rounded-xl p-5">
-
-              <div>
-                <p className="font-bold">
-                  13:00 - Ayşe
-                </p>
-
-                <p className="text-gray-500">
-                  Cilt Bakımı
-                </p>
-              </div>
-
-              <span className="text-blue-600 font-semibold">
-                Yaklaşıyor
-              </span>
-
-            </div>
-
+           
 
           </div>
 
