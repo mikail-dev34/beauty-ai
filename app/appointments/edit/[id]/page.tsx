@@ -26,18 +26,81 @@ useEffect(() => {
     setTime(appointment.time);
   }
 }, [params.id]);
-  return (
+ return (
+  <div className="min-h-screen flex items-center justify-center bg-gray-100">
 
-    <div className="min-h-screen flex items-center justify-center">
+    <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
 
-      <h1 className="text-3xl font-bold">
-
-        Düzenlenen Randevu ID: {params.id}
-
+      <h1 className="text-2xl font-bold mb-6">
+        Randevu Düzenle
       </h1>
 
+      <input
+        className="border p-3 w-full mb-3 rounded"
+        placeholder="Müşteri adı"
+        value={customer}
+        onChange={(e) => setCustomer(e.target.value)}
+      />
+
+      <input
+        className="border p-3 w-full mb-3 rounded"
+        placeholder="Telefon"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+      />
+
+      <input
+        className="border p-3 w-full mb-3 rounded"
+        placeholder="Hizmet"
+        value={service}
+        onChange={(e) => setService(e.target.value)}
+      />
+
+      <input
+        className="border p-3 w-full mb-3 rounded"
+        placeholder="Tarih"
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
+      />
+
+      <input
+        className="border p-3 w-full mb-5 rounded"
+        placeholder="Saat"
+        value={time}
+        onChange={(e) => setTime(e.target.value)}
+      />
+
+
+      <button
+  className="bg-blue-600 text-white w-full p-3 rounded"
+  onClick={() => {
+
+    const appointments = JSON.parse(
+      localStorage.getItem("appointments") || "[]"
+    );
+
+    appointments[Number(params.id)] = {
+      customer,
+      phone,
+      service,
+      date,
+      time,
+    };
+
+    localStorage.setItem(
+      "appointments",
+      JSON.stringify(appointments)
+    );
+
+    router.push("/appointments");
+
+  }}
+>
+  Kaydet
+</button>
     </div>
 
-  );
+  </div>
+);
 
 }
