@@ -5,7 +5,23 @@ import Sidebar from "@/components/Sidebar";
 
 export default function Dashboard() {
   const [appointments, setAppointments] = useState<any[]>([]);
+const totalRevenue = appointments
+  .filter((item) => item.status === "Tamamlandı")
+  .reduce((total, item) => {
+    switch (item.service) {
+      case "Saç Kesimi":
+        return total + 500;
 
+      case "Manikür":
+        return total + 400;
+
+      case "Cilt Bakımı":
+        return total + 900;
+
+      default:
+        return total;
+    }
+  }, 0);
   useEffect(() => {
     const savedAppointments = JSON.parse(
       localStorage.getItem("appointments") || "[]"
@@ -51,9 +67,9 @@ export default function Dashboard() {
           <div className="bg-white rounded-2xl shadow p-6">
             <p className="text-gray-500">💰 Aylık Gelir</p>
 
-            <h2 className="text-4xl font-bold mt-3">
-              ₺85.400
-            </h2>
+           <h2 className="text-4xl font-bold mt-3">
+  ₺{totalRevenue}
+</h2>
           </div>
 
           <div className="bg-white rounded-2xl shadow p-6">

@@ -47,11 +47,13 @@ export default function Sidebar() {
         </a>
 
 
-        <a className="flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-gray-800">
-          ✂️
-          <span>Hizmetler</span>
-        </a>
-
+        <Link
+  href="/services"
+  className="flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-gray-800"
+>
+  💆
+  <span>Hizmetler</span>
+</Link>
 
         <a className="flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-gray-800">
           💰
