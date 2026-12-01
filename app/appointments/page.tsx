@@ -29,6 +29,18 @@ const deleteAppointment = (index: number) => {
   );
 
 };
+const updateStatus = (index: number, status: string) => {
+  const updatedAppointments = [...appointments];
+
+  updatedAppointments[index].status = status;
+
+  setAppointments(updatedAppointments);
+
+  localStorage.setItem(
+    "appointments",
+    JSON.stringify(updatedAppointments)
+  );
+};
   return (
     <div className="flex min-h-screen bg-gray-100">
 
@@ -89,9 +101,15 @@ const deleteAppointment = (index: number) => {
     </div>
 
 <div className="flex items-center gap-3">
-  <span className="text-yellow-600 font-semibold">
-    {item.status}
-  </span>
+  <select
+  value={item.status}
+  onChange={(e) => updateStatus(index, e.target.value)}
+  className="border rounded-lg px-2 py-1"
+>
+  <option value="Bekliyor">🟡 Bekliyor</option>
+  <option value="Tamamlandı">🟢 Tamamlandı</option>
+  <option value="İptal Edildi">🔴 İptal Edildi</option>
+</select>
 <Link
   href={`/appointments/edit/${index}`}
   className="bg-blue-500 text-white px-3 py-1 rounded-lg hover:bg-blue-600"
