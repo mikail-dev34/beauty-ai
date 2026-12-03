@@ -5,43 +5,56 @@ import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 
 export default function Appointments() {
-    const [appointments, setAppointments] = useState<any[]>([]);
+
+  const [appointments, setAppointments] = useState<any[]>([]);
+
+
+  useEffect(() => {
+
+    const savedAppointments =
+      JSON.parse(localStorage.getItem("appointments") || "[]");
+
+    setAppointments(savedAppointments);
+
+  }, []);
 
 
 
-useEffect(() => {
+  const deleteAppointment = (index:number) => {
 
-  const savedAppointments =
-    JSON.parse(localStorage.getItem("appointments") || "[]");
+    const updatedAppointments =
+      appointments.filter((_,i)=> i !== index);
 
-  setAppointments(savedAppointments);
+    setAppointments(updatedAppointments);
 
-}, []);
-const deleteAppointment = (index: number) => {
+    localStorage.setItem(
+      "appointments",
+      JSON.stringify(updatedAppointments)
+    );
 
-  const updatedAppointments = appointments.filter((_, i) => i !== index);
+  };
 
-  setAppointments(updatedAppointments);
 
-  localStorage.setItem(
-    "appointments",
-    JSON.stringify(updatedAppointments)
-  );
 
-};
-const updateStatus = (index: number, status: string) => {
-  const updatedAppointments = [...appointments];
+  const updateStatus = (index:number,status:string)=>{
 
-  updatedAppointments[index].status = status;
+    const updatedAppointments = [...appointments];
 
-  setAppointments(updatedAppointments);
+    updatedAppointments[index].status = status;
 
-  localStorage.setItem(
-    "appointments",
-    JSON.stringify(updatedAppointments)
-  );
-};
+    setAppointments(updatedAppointments);
+
+    localStorage.setItem(
+      "appointments",
+      JSON.stringify(updatedAppointments)
+    );
+
+  };
+
+
+
   return (
+
     <div className="flex min-h-screen bg-gray-100">
 
       <Sidebar />
@@ -52,83 +65,163 @@ const updateStatus = (index: number, status: string) => {
 
         <div className="flex justify-between items-center mb-10">
 
+
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">
+
+            <h1 className="text-3xl font-bold">
               Randevular
             </h1>
+
 
             <p className="text-gray-500 mt-2">
               Günlük randevu takibi ve yönetimi
             </p>
+
           </div>
 
 
-         <Link
-  href="/appointments/new"
-  className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700"
->
-  + Yeni Randevu
-</Link>
-</div>
+
+          <Link
+            href="/appointments/new"
+            className="bg-blue-600 text-white px-6 py-3 rounded-xl"
+          >
+            + Yeni Randevu
+          </Link>
+
+
+        </div>
+
+
 
         <div className="bg-white rounded-2xl shadow p-6">
 
 
           <h2 className="text-xl font-bold mb-6">
-            Bugünkü Randevular
+            Randevu Listesi
           </h2>
 
 
+
           <div className="space-y-4">
-            {appointments.map((item, index) => (
-  <div
-    key={index}
-    className="flex justify-between items-center bg-gray-100 rounded-xl p-5"
-  >
 
-    <div>
-     <p className="font-bold">
-  {item.time} - {item.customer}
+
+          {appointments.length === 0 ? (
+
+            <p className="text-gray-500">
+              Henüz randevu bulunmuyor.
+            </p>
+
+
+          ) : (
+
+
+            appointments.map((item,index)=>(
+
+
+              <div
+                key={index}
+                className="bg-gray-100 rounded-xl p-5"
+              >
+
+
+                <div className="flex justify-between">
+
+
+                  <div>
+
+
+                    <h3 className="font-bold text-lg">
+                      👤 {item.customer}
+                    </h3>
+
+
+                    <p>
+                      📞 {item.phone}
+                    </p>
+
+
+                    <p>
+                      💇 {item.service}
+                    </p>
+
+
+                    <p>
+                      📅 {item.date}
+                    </p>
+
+
+                    <p>
+                      ⏰ {item.time}
+                    </p>
+<p>
+  👩 {item.staff}
 </p>
 
-<p className="text-sm text-gray-500">
-  📞 {item.phone}
-</p>
-
-<p className="text-gray-500">
-  {item.service}
-</p>
-    </div>
-
-<div className="flex items-center gap-3">
-  <select
-  value={item.status}
-  onChange={(e) => updateStatus(index, e.target.value)}
-  className="border rounded-lg px-2 py-1"
->
-  <option value="Bekliyor">🟡 Bekliyor</option>
-  <option value="Tamamlandı">🟢 Tamamlandı</option>
-  <option value="İptal Edildi">🔴 İptal Edildi</option>
-</select>
-<Link
-  href={`/appointments/edit/${index}`}
-  className="bg-blue-500 text-white px-3 py-1 rounded-lg hover:bg-blue-600"
->
-  ✏️ Düzenle
-</Link>
-  <button
-    onClick={() => deleteAppointment(index)}
-    className="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600"
-  >
-    🗑️ Sil
-  </button>
-</div>
-
-  </div>
-))}
+                  </div>
 
 
-           
+
+
+                  <div className="flex flex-col gap-3">
+
+
+                    <select
+                      value={item.status}
+                      onChange={(e)=>
+                        updateStatus(index,e.target.value)
+                      }
+                      className="border rounded-lg px-3 py-2"
+                    >
+
+                      <option value="Bekliyor">
+                        🟡 Bekliyor
+                      </option>
+
+
+                      <option value="Tamamlandı">
+                        🟢 Tamamlandı
+                      </option>
+
+
+                      <option value="İptal Edildi">
+                        🔴 İptal Edildi
+                      </option>
+
+
+                    </select>
+
+
+
+                    <Link
+                      href={`/appointments/edit/${index}`}
+                      className="bg-blue-500 text-white px-4 py-2 rounded-lg text-center"
+                    >
+                      ✏️ Düzenle
+                    </Link>
+
+
+
+                    <button
+                      onClick={()=>deleteAppointment(index)}
+                      className="bg-red-500 text-white px-4 py-2 rounded-lg"
+                    >
+                      🗑️ Sil
+                    </button>
+
+
+                  </div>
+
+
+                </div>
+
+
+              </div>
+
+
+            ))
+
+          )}
+
 
           </div>
 
@@ -138,6 +231,9 @@ const updateStatus = (index: number, status: string) => {
 
       </main>
 
+
     </div>
+
   );
+
 }

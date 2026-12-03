@@ -8,14 +8,16 @@ export default function NewAppointment() {
 
   const router = useRouter();
 
-
   const [customer, setCustomer] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState("");
+  const [staff, setStaff] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
 
   const [services, setServices] = useState<any[]>([]);
+  const [customers, setCustomers] = useState<any[]>([]);
+  const [staffList, setStaffList] = useState<any[]>([]);
 
 
 
@@ -26,7 +28,23 @@ export default function NewAppointment() {
 
     setServices(savedServices);
 
+
+
+    const savedCustomers =
+      JSON.parse(localStorage.getItem("customers") || "[]");
+
+    setCustomers(savedCustomers);
+
+
+
+    const savedStaff =
+      JSON.parse(localStorage.getItem("staff") || "[]");
+
+    setStaffList(savedStaff);
+
+
   }, []);
+
 
 
 
@@ -34,23 +52,47 @@ export default function NewAppointment() {
   const saveAppointment = () => {
 
 
+    const oldAppointments =
+      JSON.parse(
+        localStorage.getItem("appointments") || "[]"
+      );
+
+
+
+    const conflict = oldAppointments.some(
+      (item:any) =>
+        item.date === date &&
+        item.time === time &&
+        item.staff === staff
+    );
+
+
+
+    if (conflict) {
+
+      alert(
+        "⚠️ Bu personelin bu saatte başka randevusu var."
+      );
+
+      return;
+
+    }
+
+
+
+
     const newAppointment = {
 
       customer,
       phone,
       service,
+      staff,
       date,
       time,
       status: "Bekliyor"
 
     };
 
-
-
-    const oldAppointments =
-      JSON.parse(
-        localStorage.getItem("appointments") || "[]"
-      );
 
 
 
@@ -66,6 +108,7 @@ export default function NewAppointment() {
 
     router.push("/appointments");
 
+
   };
 
 
@@ -78,6 +121,7 @@ export default function NewAppointment() {
 
 
       <Sidebar />
+
 
 
       <main className="flex-1 p-8">
@@ -94,6 +138,7 @@ export default function NewAppointment() {
 
 
 
+
         <div className="bg-white rounded-2xl shadow p-8 max-w-2xl">
 
 
@@ -103,12 +148,45 @@ export default function NewAppointment() {
           </label>
 
 
-          <input
+          <select
+
             value={customer}
-            onChange={(e)=>setCustomer(e.target.value)}
-            placeholder="Müşteri adı"
+
+            onChange={(e)=>{
+
+              const selectedCustomer =
+                customers.find(
+                  (item)=> item.name === e.target.value
+                );
+
+              setCustomer(selectedCustomer?.name || "");
+
+              setPhone(selectedCustomer?.phone || "");
+
+            }}
+
             className="w-full border rounded-xl p-3 mb-5"
-          />
+
+          >
+
+            <option value="">
+              Müşteri seçiniz
+            </option>
+
+
+            {customers.map((item,index)=>(
+
+              <option
+                key={index}
+                value={item.name}
+              >
+                {item.name}
+              </option>
+
+            ))}
+
+          </select>
+
 
 
 
@@ -118,11 +196,17 @@ export default function NewAppointment() {
 
 
           <input
+
             value={phone}
+
             onChange={(e)=>setPhone(e.target.value)}
-            placeholder="Telefon numarası"
+
             className="w-full border rounded-xl p-3 mb-5"
+
+            placeholder="Telefon numarası"
+
           />
+
 
 
 
@@ -133,9 +217,13 @@ export default function NewAppointment() {
 
 
           <select
+
             value={service}
+
             onChange={(e)=>setService(e.target.value)}
+
             className="w-full border rounded-xl p-3 mb-5"
+
           >
 
             <option value="">
@@ -154,8 +242,46 @@ export default function NewAppointment() {
 
             ))}
 
+          </select>
+
+
+
+
+
+          <label className="block mb-2">
+            Personel
+          </label>
+
+
+          <select
+
+            value={staff}
+
+            onChange={(e)=>setStaff(e.target.value)}
+
+            className="w-full border rounded-xl p-3 mb-5"
+
+          >
+
+            <option value="">
+              Personel seçiniz
+            </option>
+
+
+            {staffList.map((item,index)=>(
+
+              <option
+                key={index}
+                value={item.name}
+              >
+                {item.name} - {item.specialty}
+              </option>
+
+            ))}
+
 
           </select>
+
 
 
 
@@ -172,10 +298,15 @@ export default function NewAppointment() {
 
 
               <input
+
                 type="date"
+
                 value={date}
+
                 onChange={(e)=>setDate(e.target.value)}
+
                 className="w-full border rounded-xl p-3"
+
               />
 
             </div>
@@ -190,10 +321,15 @@ export default function NewAppointment() {
 
 
               <input
+
                 type="time"
+
                 value={time}
+
                 onChange={(e)=>setTime(e.target.value)}
+
                 className="w-full border rounded-xl p-3"
+
               />
 
             </div>
@@ -205,11 +341,17 @@ export default function NewAppointment() {
 
 
 
+
           <button
+
             onClick={saveAppointment}
+
             className="bg-blue-600 text-white px-8 py-3 rounded-xl font-semibold"
+
           >
+
             Randevu Kaydet
+
           </button>
 
 
